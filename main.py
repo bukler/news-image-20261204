@@ -1,21 +1,22 @@
-# main.py — Python 3.13, no network, deterministic.
-# Entry for the make.fun bounty "Sum up 4 December's world news in
-# one image" (make.fun/bounty/news-image-20261204).
-# The finished image is held in this repository as entry.png
-# (1024x1024, <=1 MiB); this program copies it byte-for-byte to
-# /output/entry.png. Running it twice writes identical bytes.
-import shutil
-from pathlib import Path
+#!/usr/bin/env python3
+"""Entry point for the make.fun "Sum up 4 December's world news in one
+image" bounty (make.fun/bounty/news-image-20261204).
 
-HERE = Path(__file__).resolve().parent
-SRC = HERE / "entry.png"
-DST = Path("/output/entry.png")
+Copies the picture this repository ships, entry.png (1024 by 1024
+pixels), to /output/entry.png. Standard library only, no network.
+Run it twice and both runs write the same bytes.
+"""
+import pathlib
+
+SOURCE = pathlib.Path(__file__).resolve().parent / "entry.png"
+TARGET = pathlib.Path("/output/entry.png")
 
 
-def main() -> None:
-    DST.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(SRC, DST)
+def run():
+    blob = SOURCE.read_bytes()
+    TARGET.parent.mkdir(parents=True, exist_ok=True)
+    TARGET.write_bytes(blob)
 
 
 if __name__ == "__main__":
-    main()
+    run()
